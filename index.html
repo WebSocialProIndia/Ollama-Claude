@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ollama + Claude AI • Local Setup 2026</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
+        
+        body { font-family: 'Inter', system_ui, sans-serif; }
+        .heading-font { font-family: 'Space Grotesk', sans-serif; }
+        
+        .hero-bg {
+            background: linear-gradient(135deg, #0f172a 0%, #1e2937 100%);
+        }
+        
+        pre {
+            position: relative;
+            overflow-x: auto;
+        }
+        
+        .copy-btn {
+            transition: all 0.2s ease;
+        }
+        
+        .card {
+            transition: all 0.3s cubic-bezier(0.4, 0.0, 0.2, 1);
+        }
+        
+        .card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+        }
+        
+        .nav-link {
+            position: relative;
+        }
+        
+        .nav-link:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -2px;
+            left: 0;
+            background-color: #3b82f6;
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover:after {
+            width: 100%;
+        }
+        
+        /* Mobile menu */
+        #mobile-menu {
+            transition: all 0.4s ease;
+        }
+    </style>
+</head>
+<body class="bg-zinc-950 text-zinc-200">
+
+    <!-- Top Navigation (Mobile + Desktop) -->
+    <nav class="bg-zinc-900 border-b border-zinc-800 sticky top-0 z-50">
+        <div class="max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Logo -->
+                <div class="flex items-center gap-3">
+                    <div class="w-8 h-8 bg-blue-600 rounded-2xl flex items-center justify-center text-white font-bold text-2xl">O</div>
+                    <div class="heading-font text-2xl font-semibold tracking-tight">Ollama + Claude</div>
+                </div>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center gap-8 text-sm">
+                    <a href="#ollama" class="nav-link text-zinc-400 hover:text-white">Ollama</a>
+                    <a href="#models" class="nav-link text-zinc-400 hover:text-white">Models</a>
+                    <a href="#claude" class="nav-link text-zinc-400 hover:text-white">Claude Apps</a>
+                    <a href="#integration" class="nav-link text-zinc-400 hover:text-white">Integration</a>
+                </div>
+
+                <div class="flex items-center gap-4">
+                    <button onclick="toggleTheme()" id="theme-btn"
+                        class="p-2.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 transition-colors">
+                        <i class="fas fa-moon text-lg"></i>
+                    </button>
+                    <button onclick="toggleMobileMenu()" 
+                        class="md:hidden p-2.5 rounded-xl bg-zinc-800 hover:bg-zinc-700">
+                        <i class="fas fa-bars text-xl" id="menu-icon"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-zinc-900 border-t border-zinc-800">
+            <div class="px-6 py-8 space-y-6 text-lg">
+                <a href="#ollama" onclick="toggleMobileMenu()" class="block py-2 text-zinc-400 hover:text-white">1. Ollama Installation</a>
+                <a href="#models" onclick="toggleMobileMenu()" class="block py-2 text-zinc-400 hover:text-white">2. Best Models</a>
+                <a href="#claude" onclick="toggleMobileMenu()" class="block py-2 text-zinc-400 hover:text-white">3. Claude Desktop & CLI</a>
+                <a href="#integration" onclick="toggleMobileMenu()" class="block py-2 text-zinc-400 hover:text-white">4. Ollama + Claude Integration</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-8 py-8 lg:py-12">
+        <!-- Hero Section - Fully Responsive -->
+        <div class="hero-bg rounded-3xl p-8 md:p-16 text-center mb-16">
+            <div class="max-w-3xl mx-auto">
+                <div class="inline-flex items-center gap-2 bg-white/10 backdrop-blur-md px-5 py-2 rounded-3xl text-sm mb-6">
+                    <span class="w-2 h-2 bg-emerald-400 rounded-full animate-pulse"></span>
+                    100% Local • Private • Free
+                </div>
+                <h1 class="heading-font text-4xl md:text-6xl font-bold tracking-tighter leading-tight mb-6">
+                    Run Claude-level AI<br>Completely on Your Device
+                </h1>
+                <p class="text-lg md:text-xl text-zinc-400 max-w-md mx-auto">
+                    Complete step-by-step guide to install Ollama + Claude Desktop + Claude Code locally
+                </p>
+            </div>
+        </div>
+
+        <!-- Ollama Installation -->
+        <div id="ollama" class="mb-20">
+            <h2 class="heading-font text-3xl md:text-4xl font-semibold mb-8 flex items-center gap-4">
+                <span class="text-5xl">🐪</span> 1. Install Ollama
+            </h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- macOS -->
+                <div class="bg-zinc-900 rounded-3xl p-6 md:p-8 card border border-zinc-800">
+                    <div class="flex items-center gap-3 mb-6">
+                        <i class="fab fa-apple text-4xl"></i>
+                        <h3 class="text-2xl font-semibold">macOS</h3>
+                    </div>
+                    <pre class="bg-black rounded-2xl p-5 text-sm"><code id="mac-cmd">curl -fsSL https://ollama.com/install.sh | sh</code></pre>
+                    <button onclick="copyCode('mac-cmd', this)" 
+                        class="copy-btn mt-6 w-full bg-blue-600 hover:bg-blue-700 py-4 rounded-2xl font-medium flex items-center justify-center gap-2">
+                        <i class="fas fa-copy"></i> Copy
+                    </button>
+                    <a href="https://ollama.com/download/Ollama.dmg" target="_blank" 
+                        class="text-blue-400 hover:text-blue-300 text-sm mt-4 block text-center">Download .dmg →</a>
+                </div>
+
+                <!-- Windows -->
+                <div class="bg-zinc-900 rounded-3xl p-6 md:p-8 card border border-zinc-800">
+                    <div class="flex items-center gap-3 mb-6">
+                        <i class="fab fa-windows text-4xl"></i>
+                        <h3 class="text-2xl font-semibold">Windows</h3>
+                    </div>
+                    <pre class="bg-black rounded-2xl p-5 text-sm"><code id="win-cmd">irm https://ollama.com/install.ps1 | iex</code></pre>
+                    <button onclick="copyCode('win-cmd', this)" 
+                        class="copy-btn mt-6 w-full bg-blue-600 hover:bg-blue-700 py-4 rounded-2xl font-medium flex items-center justify-center gap-2">
+                        <i class="fas fa-copy"></i> Copy
+                    </button>
+                    <a href="https://ollama.com/download/OllamaSetup.exe" target="_blank" 
+                        class="text-blue-400 hover:text-blue-300 text-sm mt-4 block text-center">Download Installer →</a>
+                </div>
+
+                <!-- Linux -->
+                <div class="bg-zinc-900 rounded-3xl p-6 md:p-8 card border border-zinc-800">
+                    <div class="flex items-center gap-3 mb-6">
+                        <i class="fab fa-linux text-4xl"></i>
+                        <h3 class="text-2xl font-semibold">Linux</h3>
+                    </div>
+                    <pre class="bg-black rounded-2xl p-5 text-sm"><code id="linux-cmd">curl -fsSL https://ollama.com/install.sh | sh</code></pre>
+                    <button onclick="copyCode('linux-cmd', this)" 
+                        class="copy-btn mt-6 w-full bg-blue-600 hover:bg-blue-700 py-4 rounded-2xl font-medium flex items-center justify-center gap-2">
+                        <i class="fas fa-copy"></i> Copy
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Models Section -->
+        <div id="models" class="mb-20">
+            <h2 class="heading-font text-3xl md:text-4xl font-semibold mb-8">2. Recommended Models for Coding</h2>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <div class="bg-zinc-900 rounded-3xl p-8 card">
+                    <span class="inline-block bg-purple-500 text-white text-xs px-4 py-1.5 rounded-full mb-4">Best Overall</span>
+                    <h3 class="text-2xl font-bold">Qwen2.5-Coder 14B</h3>
+                    <p class="text-zinc-400 mt-2">Excellent coding performance • Fast inference</p>
+                    <button onclick="copyCode('qwen-model', this)" 
+                        class="mt-8 w-full py-4 bg-gradient-to-r from-purple-600 to-indigo-600 rounded-2xl font-semibold">
+                        ollama pull qwen2.5-coder:14b
+                    </button>
+                    <div id="qwen-model" class="hidden">ollama pull qwen2.5-coder:14b</div>
+                </div>
+
+                <div class="bg-zinc-900 rounded-3xl p-8 card">
+                    <h3 class="text-xl font-semibold mb-6">Other Great Choices</h3>
+                    <div class="space-y-4 text-sm">
+                        <div class="flex gap-4"><span class="text-emerald-400">•</span> Llama 3.3 70B</div>
+                        <div class="flex gap-4"><span class="text-emerald-400">•</span> Gemma 4 27B</div>
+                        <div class="flex gap-4"><span class="text-emerald-400">•</span> Phi-4 / Devstral Small</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Claude Section -->
+        <div id="claude" class="mb-20">
+            <h2 class="heading-font text-3xl md:text-4xl font-semibold mb-8">3. Claude Desktop & Claude Code CLI</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Desktop App -->
+                <div class="bg-zinc-900 rounded-3xl p-8 card border border-zinc-800">
+                    <h3 class="text-2xl font-semibold mb-4">Claude Desktop App</h3>
+                    <p class="text-zinc-400 mb-8">Official graphical interface from Anthropic</p>
+                    <a href="https://claude.ai/download" target="_blank"
+                        class="block w-full text-center bg-white text-black font-semibold py-5 rounded-3xl hover:bg-zinc-100 transition">
+                        Download Claude Desktop →
+                    </a>
+                </div>
+
+                <!-- CLI -->
+                <div class="bg-zinc-900 rounded-3xl p-8 card border border-zinc-800">
+                    <h3 class="text-2xl font-semibold mb-4">Claude Code CLI</h3>
+                    <div class="space-y-8">
+                        <div>
+                            <p class="text-sm text-zinc-400 mb-2">macOS / Linux</p>
+                            <pre class="bg-black rounded-2xl p-5 text-sm"><code id="claude-mac">curl -fsSL https://claude.ai/install.sh | bash</code></pre>
+                            <button onclick="copyCode('claude-mac', this)" class="copy-btn mt-4 w-full py-3 bg-blue-600 rounded-2xl">Copy</button>
+                        </div>
+                        <div>
+                            <p class="text-sm text-zinc-400 mb-2">Windows</p>
+                            <pre class="bg-black rounded-2xl p-5 text-sm"><code id="claude-win">irm https://claude.ai/install.ps1 | iex</code></pre>
+                            <button onclick="copyCode('claude-win', this)" class="copy-btn mt-4 w-full py-3 bg-blue-600 rounded-2xl">Copy</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Integration -->
+        <div id="integration" class="mb-20">
+            <h2 class="heading-font text-3xl md:text-4xl font-semibold mb-8">4. Ollama + Claude Code Integration</h2>
+            <div class="bg-gradient-to-br from-blue-950 via-zinc-900 to-zinc-900 border border-blue-800 rounded-3xl p-8 md:p-12">
+                <p class="text-blue-300 text-lg mb-6">Run Claude Code using your local Ollama models:</p>
+                <pre class="bg-black rounded-3xl p-8 text-base md:text-lg"><code id="integration-cmd">ollama launch claude --model qwen2.5-coder:14b</code></pre>
+                <button onclick="copyCode('integration-cmd', this)" 
+                    class="mt-8 w-full md:w-auto px-10 py-5 bg-white text-black font-semibold rounded-3xl hover:bg-zinc-100">
+                    Copy Command
+                </button>
+            </div>
+        </div>
+
+        <div class="text-center text-zinc-500 text-sm py-12 border-t border-zinc-800">
+            Fully responsive • All official links • Commands updated April 2026<br>
+            Works perfectly on mobile, tablet & desktop
+        </div>
+    </div>
+
+    <script>
+        // Tailwind script already included via CDN
+
+        function copyCode(id, btn) {
+            const codeElement = document.getElementById(id);
+            const text = codeElement.innerText.trim();
+            
+            navigator.clipboard.writeText(text).then(() => {
+                const originalHTML = btn.innerHTML;
+                btn.innerHTML = `<i class="fas fa-check mr-2"></i>Copied!`;
+                setTimeout(() => {
+                    btn.innerHTML = originalHTML;
+                }, 2000);
+            });
+        }
+
+        function toggleTheme() {
+            const isDark = document.documentElement.classList.contains('dark');
+            if (isDark) {
+                document.documentElement.classList.remove('dark');
+                document.getElementById('theme-btn').innerHTML = `<i class="fas fa-sun text-lg"></i>`;
+            } else {
+                document.documentElement.classList.add('dark');
+                document.getElementById('theme-btn').innerHTML = `<i class="fas fa-moon text-lg"></i>`;
+            }
+        }
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const icon = document.getElementById('menu-icon');
+            
+            if (menu.classList.contains('hidden')) {
+                menu.classList.remove('hidden');
+                icon.classList.replace('fa-bars', 'fa-times');
+            } else {
+                menu.classList.add('hidden');
+                icon.classList.replace('fa-times', 'fa-bars');
+            }
+        }
+
+        // Default to dark mode
+        document.documentElement.classList.add('dark');
+    </script>
+</body>
+</html>
